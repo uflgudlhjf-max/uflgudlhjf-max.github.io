@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เข้าสู่ระบบแอดมิน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-wrap">
+      <img src="assets/school-logo.svg" alt="ตราโรงเรียน" class="logo">
+      <img src="assets/council-logo.svg" alt="ตราสภานักเรียน" class="logo">
+    </div>
+    <div class="brand-text">
+      <strong>สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</strong>
+      <span>Rongkwang Anusorn Student Council</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="intex1.html">หน้าหลัก</a>
+    <a href="intex2.html">โหวตกิจกรรม</a>
+    <a href="intex3.html">แบบประเมิน</a>
+    <a href="intex4.html">แจ้งปัญหา</a>
+    <a href="intex5.html">แอดมิน</a>
+  </nav>
+</header>
+
+<main class="container" style="max-width:560px"><section class="card">
+<h1>รหัสผ่านเข้าสู่โหมด แอดมิน</h1>
+<div class="alert alert-info">กรอกรหัสผ่านให้ถูกต้อง ระบบจะล็อก 1 ชั่วโมงเมื่อผิดเกิน 3 ครั้ง</div>
+<form id="adminForm"><label>รหัสผ่าน</label><input type="password" name="password" required autocomplete="off">
+<div class="actions"><button class="btn btn-primary" type="submit">เข้าสู่ระบบ</button></div>
+<p id="msg" class="muted small" style="margin-top:12px"></p></form></section></main>
+
+<footer class="footer">© 2569 สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</footer>
+<script src="app.js"></script><script>
+const PASS='SaPaRa2569', form=document.getElementById('adminForm'), msg=document.getElementById('msg');
+function lockUntil(){return Number(localStorage.getItem(SC.keys.adminLock)||0)}
+form.addEventListener('submit',e=>{
+ e.preventDefault(); const now=Date.now(),lock=lockUntil();
+ if(lock>now){msg.textContent=`ระบบล็อกชั่วคราว เหลือ ${Math.ceil((lock-now)/60000)} นาที`;return}
+ const p=getField(form,'password');
+ if(p===PASS){localStorage.removeItem(SC.keys.adminFails);location.href='intex6.html';return}
+ let fails=Number(localStorage.getItem(SC.keys.adminFails)||0)+1;localStorage.setItem(SC.keys.adminFails,fails);
+ if(fails>=3){localStorage.setItem(SC.keys.adminLock,now+3600000);localStorage.removeItem(SC.keys.adminFails);msg.textContent='กรอกรหัสผิดเกิน 3 ครั้ง ระบบล็อก 1 ชั่วโมง';}
+ else msg.textContent=`รหัสผ่านไม่ถูกต้อง (ครั้งที่ ${fails}/3)`;
+});
+</script>
+</body>
+</html>

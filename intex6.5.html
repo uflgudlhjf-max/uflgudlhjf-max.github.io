@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สรุป | แอดมิน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-wrap">
+      <img src="assets/school-logo.svg" alt="ตราโรงเรียน" class="logo">
+      <img src="assets/council-logo.svg" alt="ตราสภานักเรียน" class="logo">
+    </div>
+    <div class="brand-text">
+      <strong>สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</strong>
+      <span>ระบบจัดการข้อมูลสภานักเรียน</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="intex1.html">หน้าหลัก</a>
+    <a href="intex6.html">แดชบอร์ด</a>
+    <a href="intex6.1.html">งบประมาณ</a>
+    <a href="intex6.2.html">คลังปัญหา</a>
+    <a href="intex6.3.html">ผลแบบประเมิน</a>
+    <a href="intex6.4.html">ผลโหวต</a>
+    <a href="intex6.5.html">สรุป</a>
+  </nav>
+</header>
+
+<main class="container"><h1>สรุปข้อมูล</h1>
+<div class="stat-grid">
+<section class="stat"><div class="label">ปัญหาที่เยอะที่สุด</div><div id="topProblem" class="value">-</div><div id="topProblemBar"></div></section>
+<section class="stat"><div class="label">กิจกรรมที่ใช้งบน้อยที่สุด</div><div id="lowBudget" class="value">-</div><div id="lowBudgetBar"></div></section>
+<section class="stat"><div class="label">สภาพจิตใจคนในโรงเรียนโดยเฉลี่ย</div><div id="mentalTop" class="value">-</div><div id="mentalTopBar"></div></section>
+<section class="stat"><div class="label">กิจกรรมที่นักเรียนชอบมากที่สุด</div><div id="voteTop" class="value">-</div><div id="voteTopBar"></div></section>
+</div>
+<section class="card" style="margin-top:18px"><h2>รายละเอียด</h2><p class="muted">หน้านี้ดึงข้อมูลจาก intex6.2, intex6.3 และ intex6.4 อัตโนมัติ</p></section>
+</main>
+
+<footer class="footer">© 2569 สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</footer>
+<script src="app.js"></script><script>
+function topCount(rows,key){const c={};rows.forEach(r=>{const v=r[key];if(v)c[v]=(c[v]||0)+1});let best=null;for(const [k,v] of Object.entries(c))if(!best||v>best.count)best={key:k,count:v};return {best,c}}
+const probs=SC.load(SC.keys.problems),pc=topCount(probs,'problem');let totalProb=probs.length, pb=pc.best;
+document.getElementById('topProblem').textContent=pb?pb.key:'-';document.getElementById('topProblemBar').innerHTML=pb?`<div class="progress"><span style="width:${SC.percent(pb.count,totalProb)}%"></span></div><div class="small muted">${SC.percent(pb.count,totalProb)}%</div>`:'';
+
+const budgets=SC.load(SC.keys.budget).filter(r=>Number(r.total)>=0), low=budgets.length?budgets.reduce((a,b)=>Number(a.paid)<Number(b.paid)?a:b):null;
+document.getElementById('lowBudget').textContent=low?low.item:'-';document.getElementById('lowBudgetBar').innerHTML=low?`<div class="progress"><span style="width:${Math.min(100,Number(low.paid)||0)}%"></span></div><div class="small muted">${Number(low.paid||0).toLocaleString()} บาท</div>`:'';
+
+const mentals=SC.load(SC.keys.mental), mc=topCount(mentals,'level'), mbest=mc.best;
+document.getElementById('mentalTop').textContent=mbest?mbest.key:'-';document.getElementById('mentalTopBar').innerHTML=mbest?`<div class="progress"><span style="width:${SC.percent(mbest.count,mentals.length)}%"></span></div><div class="small muted">${SC.percent(mbest.count,mentals.length)}%</div>`:'';
+
+const votes=SC.load(SC.keys.votes), vc=topCount(votes,'activity'), vbest=vc.best;
+document.getElementById('voteTop').textContent=vbest?vbest.key:'-';document.getElementById('voteTopBar').innerHTML=vbest?`<div class="progress"><span style="width:${SC.percent(vbest.count,votes.length)}%"></span></div><div class="small muted">${SC.percent(vbest.count,votes.length)}%</div>`:'';
+</script>
+</body>
+</html>

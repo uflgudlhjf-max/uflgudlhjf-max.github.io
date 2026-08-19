@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="46" fill="#fff" stroke="#8b5cf6" stroke-width="6"/>
+<path d="M25 63h50v8H25zm6-8h38v8H31zm8-28h22l5 10H34z" fill="#8b5cf6"/>
+<circle cx="50" cy="23" r="6" fill="#8b5cf6"/>
+<text x="50" y="86" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#111">สภา</text></svg>

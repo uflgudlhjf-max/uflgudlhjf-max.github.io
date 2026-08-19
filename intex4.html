@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แจ้งปัญหาภายในโรงเรียน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-wrap">
+      <img src="assets/school-logo.svg" alt="ตราโรงเรียน" class="logo">
+      <img src="assets/council-logo.svg" alt="ตราสภานักเรียน" class="logo">
+    </div>
+    <div class="brand-text">
+      <strong>สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</strong>
+      <span>Rongkwang Anusorn Student Council</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="intex1.html">หน้าหลัก</a>
+    <a href="intex2.html">โหวตกิจกรรม</a>
+    <a href="intex3.html">แบบประเมิน</a>
+    <a href="intex4.html">แจ้งปัญหา</a>
+    <a href="intex5.html">แอดมิน</a>
+  </nav>
+</header>
+
+<main class="container"><section class="card"><h1>ปัญหาที่พบภายในโรงเรียน</h1>
+<form id="problemForm">
+<div class="grid grid-2">
+<div><label>ปัญหาที่พบภายในโรงเรียน</label><select name="problem" required><option value="">-- เลือกปัญหา --</option>
+<option>ห้องน้ำไม่สะอาด</option><option>อุปกรณ์ชำรุด</option><option>ขยะและความสะอาด</option><option>เสียงรบกวน</option><option>การจราจร/ความปลอดภัย</option><option>ไฟฟ้าหรือแสงสว่าง</option><option>น้ำดื่ม/น้ำใช้</option><option>ปัญหาอื่น ๆ</option></select></div>
+<div><label>สถานที่</label><select name="place" required><option value="">-- เลือกสถานที่ --</option>
+<option>อาคารเรียน</option><option>ห้องน้ำ</option><option>โรงอาหาร</option><option>สนามกีฬา</option><option>หอประชุม</option><option>ห้องสมุด</option><option>บริเวณหน้าโรงเรียน</option><option>อื่น ๆ</option></select></div>
+</div>
+<div class="actions"><button class="btn btn-primary" type="submit">ส่งปัญหา</button></div>
+</form></section></main>
+
+<footer class="footer">© 2569 สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</footer>
+<script src="app.js"></script><script>
+document.getElementById('problemForm').addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target,t=SC.now();const d={problem:getField(f,'problem'),place:getField(f,'place'),date:t.date,time:t.time};
+ SC.add(SC.keys.problems,d);location.href='intex2.1.html';
+});
+</script>
+</body>
+</html>

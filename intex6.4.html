@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ผลโหวต | แอดมิน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-wrap">
+      <img src="assets/school-logo.svg" alt="ตราโรงเรียน" class="logo">
+      <img src="assets/council-logo.svg" alt="ตราสภานักเรียน" class="logo">
+    </div>
+    <div class="brand-text">
+      <strong>สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</strong>
+      <span>ระบบจัดการข้อมูลสภานักเรียน</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="intex1.html">หน้าหลัก</a>
+    <a href="intex6.html">แดชบอร์ด</a>
+    <a href="intex6.1.html">งบประมาณ</a>
+    <a href="intex6.2.html">คลังปัญหา</a>
+    <a href="intex6.3.html">ผลแบบประเมิน</a>
+    <a href="intex6.4.html">ผลโหวต</a>
+    <a href="intex6.5.html">สรุป</a>
+  </nav>
+</header>
+
+<main class="container"><section class="card"><h1>ผลโหวตกิจกรรมยอดนิยม</h1>
+<form id="manualVote" class="grid grid-3"><select name="activity"><option>กีฬาสี</option><option>สัปดาห์วิชาการ</option><option>ดนตรีและการแสดง</option><option>จิตอาสา</option><option>ทัศนศึกษา</option><option>ค่ายพัฒนาศักยภาพนักเรียน</option></select><input name="count" type="number" min="1" value="1"><button class="btn btn-primary">เพิ่มจำนวนการเลือก</button></form></section>
+<section class="card" style="margin-top:16px"><div class="table-wrap"><table><thead><tr><th>กิจกรรม</th><th>จำนวนการเลือก</th></tr></thead><tbody id="vb"></tbody></table></div></section>
+<section class="card" style="margin-top:16px"><h2>แสดงความสัมพันธ์ระหว่างกิจกรรมกับจำนวนคน</h2><canvas id="voteChart"></canvas></section></main>
+
+<footer class="footer">© 2569 สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</footer>
+<script src="app.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script>
+const vb=document.getElementById('vb'),vc=document.getElementById('voteChart'),vf=document.getElementById('manualVote');let vChart;
+function aggregate(){const rows=SC.load(SC.keys.votes),cnt={};rows.forEach(r=>cnt[r.activity]=(cnt[r.activity]||0)+1);return cnt}
+function renderV(){const cnt=aggregate();vb.innerHTML=Object.entries(cnt).map(([a,c])=>`<tr><td>${SC.escape(a)}</td><td>${c}</td></tr>`).join('');if(vChart)vChart.destroy();vChart=new Chart(vc,{type:'bar',data:{labels:Object.keys(cnt),datasets:[{label:'จำนวนคน',data:Object.values(cnt)}]},options:{responsive:true,scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}})}
+vf.addEventListener('submit',e=>{e.preventDefault();const t=SC.now(),activity=getField(vf,'activity'),count=Number(getField(vf,'count')||1);for(let i=0;i<count;i++)SC.add(SC.keys.votes,{date:t.date,time:t.time,activity,rating:3,name:'ผู้ดูแลระบบ'});renderV()});renderV();
+</script>
+</body>
+</html>

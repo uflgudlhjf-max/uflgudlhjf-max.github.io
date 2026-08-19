@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คลังผลแบบประเมินสภาพจิตใจ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-wrap">
+      <img src="assets/school-logo.svg" alt="ตราโรงเรียน" class="logo">
+      <img src="assets/council-logo.svg" alt="ตราสภานักเรียน" class="logo">
+    </div>
+    <div class="brand-text">
+      <strong>สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</strong>
+      <span>ระบบจัดการข้อมูลสภานักเรียน</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="intex1.html">หน้าหลัก</a>
+    <a href="intex6.html">แดชบอร์ด</a>
+    <a href="intex6.1.html">งบประมาณ</a>
+    <a href="intex6.2.html">คลังปัญหา</a>
+    <a href="intex6.3.html">ผลแบบประเมิน</a>
+    <a href="intex6.4.html">ผลโหวต</a>
+    <a href="intex6.5.html">สรุป</a>
+  </nav>
+</header>
+
+<main class="container"><section class="card"><h1>ผลแบบสอบถามเกี่ยวกับสภาพจิตใจของนักเรียน</h1>
+<p class="muted">ระบบรับข้อมูลจาก intex3 และจัดระดับผลจาก 5 ระดับ</p>
+<form id="manualMental" class="grid grid-3"><input name="studentId" placeholder="รหัสนักเรียน" required><input name="name" placeholder="ชื่อ-นามสกุล" required><input name="class" placeholder="ชั้น" required><input name="number" placeholder="เลขที่" required><select name="level"><option>ระดับ 1 · ต้องดูแลใกล้ชิด</option><option>ระดับ 2 · ควรเฝ้าระวัง</option><option>ระดับ 3 · ปานกลาง</option><option>ระดับ 4 · ดี</option><option>ระดับ 5 · ดีมาก</option></select><button class="btn btn-primary">เพิ่มแถว</button></form>
+</section>
+<section class="card" style="margin-top:16px"><div class="table-wrap"><table><thead><tr><th>รหัสนักเรียน</th><th>ชื่อ-นามสกุล</th><th>ชั้น</th><th>เลขที่</th><th>วันเดือนปี</th><th>เวลา</th><th>ผลการประเมิน</th></tr></thead><tbody id="mb"></tbody></table></div></section>
+<section class="card" style="margin-top:16px"><h2>ระดับสภาพจิตใจของนักเรียนกับจำนวนคน</h2><canvas id="mentalChart"></canvas></section></main>
+
+<footer class="footer">© 2569 สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</footer>
+<script src="app.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script>
+const mb=document.getElementById('mb'),mc=document.getElementById('mentalChart'),mf=document.getElementById('manualMental');let mChart;
+function renderM(){const rows=SC.load(SC.keys.mental);mb.innerHTML='';rows.forEach(r=>mb.appendChild(buildRow([r.studentId,r.name,r.className,r.number,r.date,r.time,r.level])));
+const cnt={};rows.forEach(r=>cnt[r.level]=(cnt[r.level]||0)+1);if(mChart)mChart.destroy();mChart=new Chart(mc,{type:'bar',data:{labels:Object.keys(cnt),datasets:[{label:'จำนวนคน',data:Object.values(cnt)}]},options:{responsive:true,scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}})}
+mf.addEventListener('submit',e=>{e.preventDefault();const t=SC.now();SC.add(SC.keys.mental,{studentId:getField(mf,'studentId'),name:getField(mf,'name'),className:getField(mf,'class'),number:getField(mf,'number'),date:t.date,time:t.time,level:getField(mf,'level'),avg:null,recommendation:''});mf.reset();renderM()});renderM();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คลังปัญหาภายในโรงเรียน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-wrap">
+      <img src="assets/school-logo.svg" alt="ตราโรงเรียน" class="logo">
+      <img src="assets/council-logo.svg" alt="ตราสภานักเรียน" class="logo">
+    </div>
+    <div class="brand-text">
+      <strong>สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</strong>
+      <span>ระบบจัดการข้อมูลสภานักเรียน</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="intex1.html">หน้าหลัก</a>
+    <a href="intex6.html">แดชบอร์ด</a>
+    <a href="intex6.1.html">งบประมาณ</a>
+    <a href="intex6.2.html">คลังปัญหา</a>
+    <a href="intex6.3.html">ผลแบบประเมิน</a>
+    <a href="intex6.4.html">ผลโหวต</a>
+    <a href="intex6.5.html">สรุป</a>
+  </nav>
+</header>
+
+<main class="container"><section class="card"><h1>ปัญหาภายในโรงเรียน</h1>
+<form id="manualProblem" class="grid grid-3"><input name="problem" placeholder="ปัญหา" required><input name="place" placeholder="สถานที่" required><button class="btn btn-primary">เพิ่มแถว</button></form></section>
+<section class="card" style="margin-top:16px"><div class="table-wrap"><table><thead><tr><th>วันเดือนปี</th><th>เวลา</th><th>ปัญหา</th><th>สถานที่</th></tr></thead><tbody id="pb"></tbody></table></div></section>
+<section class="card" style="margin-top:16px"><h2>แสดงความสัมพันธ์ระหว่างปัญหากับจำนวนของปัญหานั้นๆ</h2><canvas id="problemChart"></canvas></section></main>
+
+<footer class="footer">© 2569 สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</footer>
+<script src="app.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script>
+const pb=document.getElementById('pb'),pc=document.getElementById('problemChart'),pf=document.getElementById('manualProblem');let pcx;
+function renderP(){const rows=SC.load(SC.keys.problems);pb.innerHTML='';rows.forEach(r=>pb.appendChild(buildRow([r.date,r.time,r.problem,r.place])));const cnt={};rows.forEach(r=>cnt[r.problem]=(cnt[r.problem]||0)+1);if(pcx)pcx.destroy();pcx=new Chart(pc,{type:'bar',data:{labels:Object.keys(cnt),datasets:[{label:'จำนวนปัญหา',data:Object.values(cnt)}]},options:{responsive:true,scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}})}
+pf.addEventListener('submit',e=>{e.preventDefault();const t=SC.now();SC.add(SC.keys.problems,{date:t.date,time:t.time,problem:getField(pf,'problem'),place:getField(pf,'place')});pf.reset();renderP()});renderP();
+</script>
+</body>
+</html>

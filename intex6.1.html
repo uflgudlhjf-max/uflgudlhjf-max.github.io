@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>งบประมาณ | แอดมิน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-wrap">
+      <img src="assets/school-logo.svg" alt="ตราโรงเรียน" class="logo">
+      <img src="assets/council-logo.svg" alt="ตราสภานักเรียน" class="logo">
+    </div>
+    <div class="brand-text">
+      <strong>สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</strong>
+      <span>ระบบจัดการข้อมูลสภานักเรียน</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="intex1.html">หน้าหลัก</a>
+    <a href="intex6.html">แดชบอร์ด</a>
+    <a href="intex6.1.html">งบประมาณ</a>
+    <a href="intex6.2.html">คลังปัญหา</a>
+    <a href="intex6.3.html">ผลแบบประเมิน</a>
+    <a href="intex6.4.html">ผลโหวต</a>
+    <a href="intex6.5.html">สรุป</a>
+  </nav>
+</header>
+
+<main class="container"><section class="card"><h1>ตารางงบประมาณ ปีการศึกษา 2569</h1>
+<form id="budgetForm" class="form-grid">
+<div><label>รายการ/กิจกรรม</label><input name="item" required></div><div><label>งบทั้งหมด</label><input name="total" type="number" min="0" step="0.01" required></div>
+<div><label>จ่ายจริง</label><input name="paid" type="number" min="0" step="0.01" required></div><div><label>ชื่อผู้บันทึก</label><input name="recorder"></div>
+<div class="full"><label>หมายเหตุ</label><input name="note"></div>
+<div class="full"><div class="actions"><button class="btn btn-primary">เพิ่มแถว</button><button type="button" class="btn btn-danger" id="clearBudget">ล้างทั้งหมด</button></div></div>
+</form>
+</section>
+<section class="card" style="margin-top:16px"><div class="table-wrap"><table><thead><tr><th>วันเดือนปี</th><th>เวลา</th><th>รายการ</th><th>งบทั้งหมด</th><th>จ่ายจริง</th><th>คงเหลือ</th><th>ชื่อผู้บันทึก</th><th>หมายเหตุ</th><th></th></tr></thead><tbody id="budgetBody"></tbody></table></div></section>
+<section class="card" style="margin-top:16px"><h2>แสดงความสัมพันธ์ระหว่างกิจกรรมกับงบประมาณ</h2><canvas id="budgetChart"></canvas></section></main>
+
+<footer class="footer">© 2569 สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</footer>
+<script src="app.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script>
+const bf=document.getElementById('budgetForm'), bb=document.getElementById('budgetBody'), cc=document.getElementById('budgetChart');let budgetChart;
+function renderBudget(){const rows=SC.load(SC.keys.budget);bb.innerHTML='';
+rows.forEach((r,i)=>{const tr=buildRow([r.date,r.time,r.item,Number(r.total).toLocaleString(),Number(r.paid).toLocaleString(),Number(r.remain).toLocaleString(),r.recorder,r.note]);
+const td=document.createElement('td');const b=document.createElement('button');b.className='btn btn-danger small';b.textContent='ลบ';b.onclick=()=>{const a=SC.load(SC.keys.budget);a.splice(i,1);SC.save(SC.keys.budget,a);renderBudget()};td.appendChild(b);tr.appendChild(td);bb.appendChild(tr)});
+if(budgetChart)budgetChart.destroy();budgetChart=new Chart(cc,{type:'bar',data:{labels:rows.map(r=>r.item),datasets:[{label:'งบทั้งหมด',data:rows.map(r=>r.total)},{label:'จ่ายจริง',data:rows.map(r=>r.paid)},{label:'คงเหลือ',data:rows.map(r=>r.remain)}]},options:{responsive:true,scales:{y:{beginAtZero:true}}}});
+}
+bf.addEventListener('submit',e=>{e.preventDefault();const t=SC.now(),total=Number(getField(bf,'total')),paid=Number(getField(bf,'paid'));SC.add(SC.keys.budget,{date:t.date,time:t.time,item:getField(bf,'item'),total,paid,remain:Math.max(0,total-paid),recorder:getField(bf,'recorder'),note:getField(bf,'note')});bf.reset();renderBudget()});
+document.getElementById('clearBudget').onclick=()=>{if(confirm('ล้างข้อมูลงบประมาณทั้งหมด?')){SC.save(SC.keys.budget,[]);renderBudget()}};renderBudget();
+</script>
+</body>
+</html>

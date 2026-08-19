@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>โหวตกิจกรรม | สภานักเรียน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-wrap">
+      <img src="assets/school-logo.svg" alt="ตราโรงเรียน" class="logo">
+      <img src="assets/council-logo.svg" alt="ตราสภานักเรียน" class="logo">
+    </div>
+    <div class="brand-text">
+      <strong>สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</strong>
+      <span>Rongkwang Anusorn Student Council</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="intex1.html">หน้าหลัก</a>
+    <a href="intex2.html">โหวตกิจกรรม</a>
+    <a href="intex3.html">แบบประเมิน</a>
+    <a href="intex4.html">แจ้งปัญหา</a>
+    <a href="intex5.html">แอดมิน</a>
+  </nav>
+</header>
+
+<main class="container"><section class="card">
+<h1>โหวตกิจกรรมที่ชอบ</h1><p class="muted">กรอกข้อมูลแล้วเลือกกิจกรรมและระดับความชอบ</p>
+<form id="voteForm">
+<div class="form-grid">
+<div><label>ชื่อ-นามสกุล</label><input name="name" required></div>
+<div><label>เลขที่</label><input name="number" required></div>
+<div><label>ชั้น</label><input name="class" placeholder="เช่น ม.5/1" required></div>
+<div><label>รหัสนักเรียน</label><input name="studentId" required></div>
+<div class="full"><label>กิจกรรม</label>
+<select name="activity" required><option value="">-- เลือกกิจกรรม --</option>
+<option>กีฬาสี</option><option>สัปดาห์วิชาการ</option><option>ดนตรีและการแสดง</option><option>จิตอาสา</option><option>ทัศนศึกษา</option><option>ค่ายพัฒนาศักยภาพนักเรียน</option></select></div>
+<div class="full"><label>ความชอบ</label><div class="range-row">
+<label class="radio"><input type="radio" name="rating" value="1" required><span>1 · น้อยที่สุด</span></label>
+<label class="radio"><input type="radio" name="rating" value="2"><span>2 · น้อย</span></label>
+<label class="radio"><input type="radio" name="rating" value="3"><span>3 · ปานกลาง</span></label>
+<label class="radio"><input type="radio" name="rating" value="4"><span>4 · มาก</span></label>
+<label class="radio"><input type="radio" name="rating" value="5"><span>5 · มากที่สุด</span></label>
+</div></div>
+<div class="full"><label>ข้อเสนอแนะ</label><textarea name="suggestion" placeholder="ข้อเสนอแนะเพิ่มเติม..."></textarea></div>
+</div>
+<div class="actions"><button class="btn btn-primary" type="submit">ส่งแบบโหวต</button><a class="btn btn-light" href="intex1.html">ยกเลิก</a></div>
+</form></section></main>
+
+<footer class="footer">© 2569 สภานักเรียนโรงเรียนร้องกวางอนุสรณ์</footer>
+<script src="app.js"></script><script>
+document.getElementById('voteForm').addEventListener('submit',e=>{
+ e.preventDefault(); const f=e.target, t=SC.now();
+ const data={name:getField(f,'name'),number:getField(f,'number'),className:getField(f,'class'),studentId:getField(f,'studentId'),
+ activity:getField(f,'activity'),rating:getField(f,'rating'),suggestion:getField(f,'suggestion'),date:t.date,time:t.time};
+ SC.add(SC.keys.votes,data); sessionStorage.setItem('lastVote',JSON.stringify(data)); location.href='intex2.1.html';
+});
+</script>
+</body>
+</html>
